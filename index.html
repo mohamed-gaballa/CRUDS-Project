@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product Management Dashboard">
+
+    <title>CRUDS | Product Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="page-header">
+
+            <p class="eyebrow">PRODUCT MANAGEMENT</p>
+
+            <h1>CRUDS</h1>
+
+            <p class="subtitle">
+                Create <span>·</span> Read <span>·</span>
+                Update <span>·</span> Delete <span>·</span> Search
+            </p>
+
+        </header>
+
+        <!-- Product Form -->
+
+        <section class="panel">
+
+            <form class="product-form">
+
+                <div class="field">
+
+                    <label for="title">Product Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        onkeyup="gettotal()"
+                        placeholder="e.g. Samsung Galaxy S24"
+                    >
+
+                </div>
+
+                <div class="price-grid">
+
+                    <div class="field">
+
+                        <label for="price">Price</label>
+
+                        <input
+                            onkeyup="gettotal()"
+                            type="number"
+                            id="price"
+                            placeholder="Price"
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="taxes">Taxes</label>
+
+                        <input
+                            onkeyup="gettotal()"
+                            type="number"
+                            id="taxes"
+                            placeholder="Taxes"
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="ads">Ads</label>
+
+                        <input
+                            onkeyup="gettotal()"
+                            type="number"
+                            id="ads"
+                            placeholder="Ads"
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="discount">Discount</label>
+
+                        <input
+                            onkeyup="gettotal()"
+                            type="number"
+                            id="discount"
+                            placeholder="Discount"
+                        >
+
+                    </div>
+
+                    <div class="total-box">
+
+                        <span>Total</span>
+
+                        <span id="total">0</span>
+
+                    </div>
+
+                </div>
+
+                <div class="field" id="z">
+
+                    <label for="count">Count</label>
+
+                    <input
+                        type="number"
+                        id="count"
+                        min="1"
+                        max="10"
+                        placeholder="How many products?"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="Category">Category</label>
+
+                    <input
+                        type="text"
+                        id="Category"
+                        placeholder="e.g. Phones, TVs, Accessories"
+                    >
+
+                </div>
+
+                <button
+                    class="btn btn-primary create-btn"
+                    type="button"
+                    id="submit"
+                >
+                    Create Product
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Search -->
+
+        <section class="search-section">
+
+            <div class="field">
+
+                <label for="search">Find a Product</label>
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search by title..."
+                >
+
+            </div>
+
+            <div class="search-actions">
+
+                <button
+                    onclick="searchtitle()"
+                    class="btn btn-secondary"
+                    type="button"
+                >
+                    Search By Title
+                </button>
+
+            </div>
+
+            <button
+                onclick="deletallprodact()"
+                class="btn btn-danger delete-all"
+                type="button"
+                id="all"
+            >
+                Delete All
+            </button>
+
+        </section>
+
+        <!-- Products Table -->
+
+        <section class="table-section">
+
+            <div class="table-heading">
+
+                <div>
+
+                    <p class="eyebrow">YOUR INVENTORY</p>
+
+                    <h2>All Products</h2>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Price</th>
+                            <th>Taxes</th>
+                            <th>Ads</th>
+                            <th>Discount</th>
+                            <th>Count</th>
+                            <th>Total</th>
+                            <th>Category</th>
+                            <th>Update</th>
+                            <th>Delete</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="body">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="table-note">
+                Product actions are managed with JavaScript.
+            </p>
+
+        </section>
+
+        <footer class="footer">
+
+            CRUDS <span>•</span> Product Management Dashboard
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
